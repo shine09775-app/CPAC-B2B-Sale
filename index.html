@@ -56,7 +56,7 @@
     .tag.pricing { color: var(--orange); background: #fff0df; }
 
     .flow-shell { padding: 20px; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
-    .flow { min-width: 850px; display: grid; grid-template-columns: 1.2fr 32px 1.2fr 32px 1.15fr 32px 1.05fr; grid-template-rows: auto 52px auto; align-items: center; }
+    .flow { min-width: 850px; display: grid; grid-template-columns: 1.2fr 32px 1.2fr 32px 1.15fr 32px 1.05fr; grid-template-rows: auto 52px auto; align-items: start; }
     .node { min-height: 157px; padding: 17px; border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 12px; background: #fff; box-shadow: 0 3px 9px rgba(21, 53, 75, .05); }
     .node.plan { border-top-color: var(--green); }
     .node.pricing { border-top-color: var(--orange); }
@@ -68,6 +68,22 @@
     .node h3 { margin: 0 0 6px; font-size: 15px; }
     .node p { min-height: 39px; margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.55; }
     .node small { display: block; margin-bottom: 10px; color: #6f7d89; font-size: 11px; font-weight: 700; }
+
+    .badge-row { display: flex; align-items: start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .badge { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .badge-done { color: #087f5b; background: #e0f7ee; border: 1px solid #b6e8d2; }
+    .badge-mock { color: #8a6100; background: #fff3d6; border: 1px solid #f0d99a; }
+    .badge-target { color: #5b6b78; background: #eef2f5; border: 1px solid #d7e0e6; }
+    .badge-note { margin: 0 0 10px; color: #8a97a3; font-size: 10.5px; font-style: italic; line-height: 1.4; }
+
+    .payload-box { margin: 14px 19px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; }
+    .payload-title { margin-bottom: 7px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .payload-title span { color: var(--blue); font-weight: 800; }
+    .payload-table-wrap { overflow-x: auto; }
+    .payload-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 11.5px; }
+    .payload-table th, .payload-table td { padding: 5px 8px; border: 1px solid var(--line); text-align: left; white-space: normal; word-break: break-word; }
+    .payload-table th { color: #5c6b78; background: #eef3f6; font-weight: 700; }
+    .payload-table td { color: var(--ink); background: #fff; }
     .module-button { width: 100%; padding: 8px 10px; color: var(--blue); border-color: #bee1f2; background: #f5fbfe; font-size: 12px; }
     .node.plan .module-button { color: var(--green); border-color: #bce9d9; background: #f2fcf8; }
     .node.pricing .module-button { color: var(--orange); border-color: #f6d6ad; background: #fffaf4; }
@@ -112,6 +128,42 @@
     .note { margin-top: 24px; padding: 15px 18px; border-left: 4px solid var(--orange); border-radius: 8px; color: #5b4a35; background: #fff9f0; font-size: 13px; line-height: 1.6; }
     .note strong { color: #8a4c08; }
 
+    /* ---- Guided tour ---- */
+    .button.tour-start { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.12); }
+    .button.tour-start:hover { background: rgba(255,255,255,.24); }
+    .tour-spot {
+      position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 1200;
+      border-radius: 14px; pointer-events: none; opacity: 0; visibility: hidden;
+      box-shadow: 0 0 0 3px var(--blue), 0 0 0 9999px rgba(8, 26, 42, .64);
+      transition: top .3s ease, left .3s ease, width .3s ease, height .3s ease, opacity .2s ease;
+    }
+    .tour-spot.on { opacity: 1; visibility: visible; }
+    .tour-card {
+      position: fixed; z-index: 1210; width: min(370px, calc(100vw - 28px));
+      padding: 16px 18px 14px; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--surface); box-shadow: 0 18px 50px rgba(8, 26, 42, .34);
+      opacity: 0; visibility: hidden; transition: opacity .2s ease;
+    }
+    .tour-card.on { opacity: 1; visibility: visible; }
+    .tour-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+    .tour-step { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .tour-close { appearance: none; width: 26px; height: 26px; padding: 0; border: 1px solid var(--line); border-radius: 7px; cursor: pointer; color: var(--muted); background: #fff; font-size: 15px; line-height: 1; }
+    .tour-close:hover { color: var(--ink); background: var(--sky); }
+    .tour-card h3 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
+    .tour-facts { margin: 0 0 13px; display: grid; gap: 8px; }
+    .tour-fact { display: grid; grid-template-columns: 76px 1fr; gap: 8px; font-size: 12.5px; line-height: 1.5; }
+    .tour-fact b { color: var(--blue); font-weight: 800; }
+    .tour-fact span { color: var(--ink); }
+    .tour-nav { display: flex; align-items: center; gap: 8px; }
+    .tour-dots { display: flex; gap: 5px; margin-right: auto; }
+    .tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: #cfdbe4; transition: .18s; }
+    .tour-dots i.active { background: var(--blue); transform: scale(1.15); }
+    .tour-btn { appearance: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12.5px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .tour-btn:hover:not(:disabled) { background: var(--sky); }
+    .tour-btn.primary { color: #fff; border-color: var(--blue); background: var(--blue); }
+    .tour-btn.primary:hover { background: #147cad; }
+    .tour-btn:disabled { opacity: .45; cursor: default; }
+
     @media (max-width: 900px) { .workbench { grid-template-columns: 1fr; } .frame-wrap { height: 670px; } }
     @media (max-width: 620px) { .topbar, .intro { align-items: flex-start; flex-direction: column; } .top-actions { width: 100%; } .button { flex: 1; text-align: center; } main { padding-top: 20px; } }
   </style>
@@ -126,6 +178,7 @@
       </div>
     </div>
     <nav class="top-actions" aria-label="ทางลัด">
+      <button class="button tour-start" type="button" id="tour-start">▶ เริ่มทัวร์</button>
       <a class="button" href="PROJECT_PROCESS.md" target="_blank">อ่าน Process</a>
       <a class="button" href="#workbench">เปิดหน้าจอระบบ</a>
     </nav>
@@ -145,33 +198,38 @@
       <span class="tag plan"><i></i>Planning &amp; plant allocation</span>
       <span class="tag pricing"><i></i>Quotation &amp; competitiveness</span>
       <span class="tag"><i></i>ลูกศร = ทิศทางการส่งต่อข้อมูล</span>
+      <span class="tag"><i></i>✅ มีในหน้าจอ · 🟡 แสดงผลอย่างเดียว (mock) · ⬜ กติกาเป้าหมาย (ยังไม่มีในหน้าจอ)</span>
     </div>
 
     <section class="flow-shell" aria-label="แผนภาพกระบวนการเชื่อมโยง">
       <div class="flow">
         <article class="node forecast">
-          <h3>1. Demand Forecast</h3>
+          <div class="badge-row"><h3>1. Demand Forecast</h3><span class="badge badge-mock">🟡 แสดงผลอย่างเดียว (mock)</span></div>
+          <p class="badge-note">มีฟอร์ม In hand / Follow up จริง แต่ยังไม่มีระบบ Revision</p>
           <p>อัปเดต M-L-Mega: In hand และ Follow up พร้อม Forecast รายเดือน</p>
           <small>Output: Forecast ระดับโครงการ + Revision</small>
           <button class="module-button" type="button" data-module="forecast">เปิด Demand Forecast</button>
         </article>
         <div class="arrow a1" aria-hidden="true">→</div>
         <article class="node plan plant">
-          <h3>3. Plant Demand Forecast</h3>
+          <div class="badge-row"><h3>3. Plant Demand Forecast</h3><span class="badge badge-mock">🟡 แสดงผลอย่างเดียว (mock)</span></div>
+          <p class="badge-note">แสดงสัดส่วนโรงงานอย่างเดียว แก้ไข/validate ผลรวม 100% ไม่ได้</p>
           <p>กระจายยอด M-L-Mega ตามสัดส่วนโรงงาน และรวมเป้างานเล็ก</p>
           <small>Output: Plant Demand รายเดือน</small>
           <button class="module-button" type="button" data-module="plant">เปิด Plant Demand Forecast</button>
         </article>
         <div class="arrow a2" aria-hidden="true">→</div>
         <article class="node plan supply">
-          <h3>4. Demand &amp; Supply</h3>
+          <div class="badge-row"><h3>4. Demand &amp; Supply</h3><span class="badge badge-mock">🟡 แสดงผลอย่างเดียว (mock)</span></div>
+          <p class="badge-note">เทียบ demand กับกำลังรถขนส่งได้จริง แต่ยังไม่เทียบกำลังผลิตโรงงาน</p>
           <p>เทียบ Demand กับกำลังรองรับ เพื่อหาความเสี่ยงและโอกาสต่อยอด</p>
           <small>Output: Supply constraint / โอกาส Cross-sell T-S</small>
           <button class="module-button" type="button" data-module="supply">เปิด Demand &amp; Supply</button>
         </article>
         <div class="arrow a3" aria-hidden="true">→</div>
         <article class="node pricing quote">
-          <h3>5. B2B Quotation</h3>
+          <div class="badge-row"><h3>5. B2B Quotation</h3><span class="badge badge-mock">🟡 แสดงผลอย่างเดียว (mock)</span></div>
+          <p class="badge-note">มี view Supply &amp; Pricing แต่ยังไม่มีข้อมูลคู่แข่งและช่องเหตุผล Gap</p>
           <p>เสนอราคา Follow up และวิเคราะห์ Gap เพื่อชนะงาน</p>
           <small>View สำคัญ: Supply &amp; Pricing</small>
           <button class="module-button" type="button" data-module="quote">เปิด B2B Quotation</button>
@@ -180,13 +238,15 @@
         <div class="vertical" aria-hidden="true">↕</div>
         <div class="vertical-sales" aria-hidden="true">↓</div>
         <article class="node crosssell">
-          <h3>T-S Cross-sell Lead</h3>
+          <div class="badge-row"><h3>T-S Cross-sell Lead</h3><span class="badge badge-target">⬜ กติกาเป้าหมาย</span></div>
+          <p class="badge-note">ยังไม่มี Lead entity ในหน้าจอใด — Tracker มีแค่ feature แนะนำสินค้าต่อโครงการ</p>
           <p>แตกจาก Demand &amp; Supply เพื่อสร้าง Lead สินค้า SCG อื่นสำหรับงานจิ๋วเล็ก T-S</p>
           <small>บันทึก Lead ใน Tracker → ส่งต่อทีม/เจ้าของสินค้าปลายทาง</small>
           <button class="module-button" type="button" data-module="crosssell">เปิด Tracker เพื่อสร้าง Lead</button>
         </article>
         <article class="node unforeseen">
-          <h3>2. Unforeseen Target</h3>
+          <div class="badge-row"><h3>2. Unforeseen Target</h3><span class="badge badge-done">✅ มีในหน้าจอ</span></div>
+          <p class="badge-note">ตั้งเป้าแบบรวม (aggregate) ได้จริง</p>
           <p>ตั้งเป้างาน T-S / Sale Support ที่ต่ำกว่า 1,000 ลบ.ม.</p>
           <small>Output: Target งานเล็กรายเดือน</small>
           <button class="module-button" type="button" data-module="unforeseen">เปิด Unforeseen Target</button>
@@ -225,6 +285,17 @@
             <a id="open-standalone" href="CPAC%20Sales%20Field%20Tracker%20(standalone).html" target="_blank" rel="noopener">เปิดเต็มหน้าจอ ↗</a>
           </div>
         </div>
+        <div class="payload-box" id="payload-box">
+          <div class="payload-title">Payload ตัวอย่างของเส้นนี้: <span id="payload-route"></span></div>
+          <div class="payload-table-wrap">
+            <table class="payload-table">
+              <thead>
+                <tr><th>รหัสโครงการ</th><th>เดือนแผน</th><th>Revision</th><th>หน่วย</th><th>ยอด</th></tr>
+              </thead>
+              <tbody><tr id="payload-row"></tr></tbody>
+            </table>
+          </div>
+        </div>
         <div class="frame-wrap" id="frame-wrap">
           <div class="frame-loading">กำลังเปิดหน้าจอ…</div>
           <iframe id="module-frame" title="Sales Field Tracker" src="CPAC%20Sales%20Field%20Tracker%20(standalone).html"></iframe>
@@ -237,42 +308,75 @@
     </aside>
   </main>
 
+  <div class="tour-spot" id="tour-spot" aria-hidden="true"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="false" aria-labelledby="tour-title">
+    <div class="tour-card-head">
+      <span class="tour-step" id="tour-step">ขั้นที่ 1/7</span>
+      <button class="tour-close" type="button" id="tour-close" aria-label="จบทัวร์ (Esc)">✕</button>
+    </div>
+    <h3 id="tour-title"></h3>
+    <div class="tour-facts">
+      <div class="tour-fact"><b>ใครใช้</b><span id="tour-who"></span></div>
+      <div class="tour-fact"><b>ทำอะไร</b><span id="tour-what"></span></div>
+      <div class="tour-fact"><b>ส่งต่อ</b><span id="tour-next"></span></div>
+    </div>
+    <div class="tour-nav">
+      <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
+      <button class="tour-btn" type="button" id="tour-prev">ย้อนกลับ</button>
+      <button class="tour-btn primary" type="button" id="tour-next-btn">ถัดไป</button>
+    </div>
+  </div>
+
   <script>
     const modules = {
       tracker: {
         title: 'Sales Field Tracker',
         description: 'ติดตามกิจกรรม สถานะล่าสุด และ action ของโครงการก่อนส่งเข้าสู่ Forecast',
-        file: 'CPAC Sales Field Tracker (standalone).html'
+        file: 'CPAC Sales Field Tracker (standalone).html',
+        route: '01 · Activity → Forecast',
+        payload: { code: 'A018248', month: '2026-08', revision: '– (ยังไม่มี)', unit: '– (ไม่ใช่ยอดปริมาณ)', amount: 'สถานะ: กำลังติดตาม (อัปเดต 3 วันก่อน)' }
       },
       crosssell: {
         title: 'T-S Cross-sell Lead · สินค้า SCG อื่น',
         description: 'ทีม T-S ใช้ผลจาก Demand & Supply หาโอกาสต่อยอด แล้วบันทึก Lead ใน Sales Field Tracker เพื่อส่งต่อทีม/เจ้าของสินค้าปลายทาง',
-        file: 'CPAC Sales Field Tracker (standalone).html'
+        file: 'CPAC Sales Field Tracker (standalone).html',
+        route: '05a · Demand & Supply → SCG Cross-sell',
+        payload: { code: 'A018380', month: '2026-08', revision: '–', unit: '– (ไม่ใช่ยอดปริมาณ)', amount: 'โอกาส: เสนอสินค้าเสริม (ยังไม่มี Lead ID)' }
       },
       forecast: {
         title: 'Demand Forecast · M-L-Mega',
         description: 'บันทึก In hand และ Follow up พร้อมยอดประมาณการรายเดือน แล้วให้ผู้จัดการสร้าง Revision',
-        file: 'CPAC Demand Forecast (offline).html'
+        file: 'CPAC Demand Forecast (offline).html',
+        route: '02 · Revision → Allocation',
+        payload: { code: 'A011307', month: '2026-08', revision: '– (ยังไม่มีระบบ Revision)', unit: 'ลบ.ม.', amount: '1,000 (In hand 600 / Follow up 400)' }
       },
       unforeseen: {
         title: 'Unforeseen Target · T-S / Sale Support',
         description: 'ตั้งเป้ารวมของงานต่ำกว่า 1,000 ลบ.ม. เพื่อส่งต่อเป็นฐาน Demand งานเล็ก',
-        file: 'CPAC Unforeseen Target (offline).html'
+        file: 'CPAC Unforeseen Target (offline).html',
+        route: '03 · Small work target → Allocation',
+        payload: { code: '– (เป้ารวม ไม่ใช่รายโครงการ)', month: '2026-08', revision: '–', unit: 'ลบ.ม.', amount: '4,500 (เป้ารวมพื้นที่ Metro 1)' }
       },
       plant: {
         title: 'Plant Demand Forecast',
         description: 'กระจาย Forecast M-L-Mega ตามสัดส่วนโรงงาน และรวมเป้าหมาย Unforeseen',
-        file: 'CPAC Plant Demand Forecast (offline).html'
+        file: 'CPAC Plant Demand Forecast (offline).html',
+        route: '04 · Plant demand → Capacity check',
+        payload: { code: 'A011307', month: '2026-08', revision: '–', unit: 'ลบ.ม.', amount: 'โรงงาน aa 500 / bb 500 (mock 50/50)' }
       },
       supply: {
         title: 'Demand & Supply',
         description: 'ตรวจ Demand รายโรงงานเทียบ Supply เพื่อระบุข้อจำกัดก่อนยืนยันแผนหรือราคา',
-        file: 'CPAC Demand & Supply (offline).html'
+        file: 'CPAC Demand & Supply (offline).html',
+        route: '05 · Supply → Pricing decision',
+        payload: { code: '– (ระดับคลัสเตอร์/พื้นที่)', month: '2026-08', revision: '–', unit: 'คัน/เที่ยว (รถขนส่ง)', amount: 'ต้องการ 42 / มี 38 (ขาด 4)' }
       },
       quote: {
         title: 'B2B Quotation · Supply & Pricing',
         description: 'เสนอราคา Follow up พร้อมวิเคราะห์ Value, ปริมาณ, พื้นที่จัดส่ง, คู่แข่ง และ Gap',
-        file: 'CPAC B2B Quotation (offline).html'
+        file: 'CPAC B2B Quotation (offline).html',
+        route: '06 · Quote outcome → Next revision',
+        payload: { code: 'CL4468', month: '2026-08', revision: '–', unit: 'ลบ.ม.', amount: 'ผล: Approved (ยังไม่ sync เป็น In hand อัตโนมัติ)' }
       }
     };
 
@@ -281,9 +385,23 @@
     const title = document.querySelector('#viewer-title');
     const description = document.querySelector('#viewer-description');
     const standalone = document.querySelector('#open-standalone');
+    const payloadRoute = document.querySelector('#payload-route');
+    const payloadRow = document.querySelector('#payload-row');
 
     function encodeFile(file) {
       return encodeURI(file);
+    }
+
+    function renderPayload(module) {
+      payloadRoute.textContent = module.route || '';
+      const p = module.payload;
+      payloadRow.innerHTML = '';
+      if (!p) return;
+      [p.code, p.month, p.revision, p.unit, p.amount].forEach((value) => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        payloadRow.appendChild(td);
+      });
     }
 
     function openModule(id) {
@@ -296,6 +414,7 @@
       standalone.href = fileUrl;
       frameWrap.classList.remove('loaded');
       frame.src = fileUrl;
+      renderPayload(module);
 
       document.querySelectorAll('[data-module]').forEach((element) => {
         const selected = element.dataset.module === id;
@@ -309,6 +428,177 @@
       element.addEventListener('click', () => openModule(element.dataset.module));
     });
     frame.addEventListener('load', () => frameWrap.classList.add('loaded'));
+    renderPayload(modules.tracker);
+
+    /* ---- Guided tour (เนื้อหาสรุปจาก PROJECT_PROCESS.md) ---- */
+    const TOUR = [
+      {
+        sel: '.handoff[data-module="tracker"]',
+        title: '0 · Sales Field Tracker',
+        who: 'ทีมขาย และทีม T-S',
+        what: 'บันทึกการติดต่อ ผลเข้าพบ และ action ถัดไปของแต่ละโครงการ ให้สถานะมีเจ้าของและวันที่อัปเดตล่าสุดชัดเจน (จุดควบคุมก่อนส่ง Forecast)',
+        next: 'สถานะล่าสุด/รายการที่ต้องติดตาม → Demand Forecast'
+      },
+      {
+        sel: '.node.forecast',
+        title: '1 · Demand Forecast (M-L-Mega)',
+        who: 'ทีมขาย M-L-Mega และผู้จัดการ',
+        what: 'อัปเดตโครงการแยกเป็น In hand (ยืนยันแล้ว) และ Follow up (กำลังติดตาม) พร้อมยอดประมาณการรายเดือน — เกณฑ์ M-L-Mega คือปริมาณรวมทั้งโครงการ ≥ 1,000 ลบ.ม.',
+        next: 'Forecast ระดับโครงการ (รอผู้จัดการสร้าง Revision) → Plant Demand Forecast'
+      },
+      {
+        sel: '.node.unforeseen',
+        title: '2 · Unforeseen Target',
+        who: 'ทีม T-S / Sale Support งานเล็ก',
+        what: 'ตั้งเป้าแบบรวม (aggregate) ของงานเล็กที่ต่ำกว่า 1,000 ลบ.ม. แยกตามเดือนและพื้นที่ ไม่ใช่รายชื่อโครงการ',
+        next: 'Target งานเล็กรายเดือน → Plant Demand Forecast'
+      },
+      {
+        sel: '.node.plant',
+        title: '3 · Plant Demand Forecast',
+        who: 'ศูนย์รับจ่าย ผู้วางแผน และโรงงาน',
+        what: 'กระจายยอด M-L-Mega ที่ผ่าน Revision ไปยังแต่ละโรงงานตามสัดส่วน (รวม 100%) และรวมเป้า Unforeseen เข้าด้วยกัน',
+        next: 'Plant Demand Forecast รายเดือนแยกโรงงาน → Demand & Supply'
+      },
+      {
+        sel: '.node.supply',
+        title: '4 · Demand & Supply',
+        who: 'ผู้วางแผน ศูนย์รับจ่าย ผู้จัดการ และทีม T-S',
+        what: 'เทียบ Demand รายโรงงาน/รายเดือน กับกำลังรองรับ เพื่อหาโรงงานหรือช่วงเวลาที่เสี่ยง และมองหาโอกาสต่อยอดสินค้า SCG อื่น',
+        next: 'ข้อจำกัด Supply → B2B Quotation · โอกาส Cross-sell → ทีม T-S'
+      },
+      {
+        sel: '.node.crosssell',
+        title: '5.1 · T-S Cross-sell Lead',
+        who: 'ทีม T-S เท่านั้น',
+        what: 'ใช้ผลจาก Demand & Supply หาโอกาส leverage ไปยังสินค้ากลุ่มอื่นของ SCG แล้วบันทึก Lead (ไม่ใช่ยอด Demand คอนกรีต)',
+        next: 'Cross-sell Lead → บันทึกใน Sales Field Tracker → ทีม/เจ้าของสินค้าปลายทาง'
+      },
+      {
+        sel: '.node.quote',
+        title: '5 · B2B Quotation',
+        who: 'ทีมขาย M-L-Mega และผู้อนุมัติราคา',
+        what: 'เสนอราคา Follow up และวิเคราะห์ Gap โดยพิจารณา 4 มิติ (Value ลูกค้า, ปริมาณงาน, พื้นที่จัดส่ง, คู่แข่ง) ผ่าน view Supply & Pricing',
+        next: 'ราคา/เงื่อนไข/กลยุทธ์ปิดงาน · เมื่อชนะงานให้ย้ายยอดเป็น In hand ใน Revision ถัดไป'
+      }
+    ];
+
+    const spot = document.querySelector('#tour-spot');
+    const card = document.querySelector('#tour-card');
+    const tStep = document.querySelector('#tour-step');
+    const tTitle = document.querySelector('#tour-title');
+    const tWho = document.querySelector('#tour-who');
+    const tWhat = document.querySelector('#tour-what');
+    const tNext = document.querySelector('#tour-next');
+    const tDots = document.querySelector('#tour-dots');
+    const tPrev = document.querySelector('#tour-prev');
+    const tNextBtn = document.querySelector('#tour-next-btn');
+
+    TOUR.forEach((_, i) => {
+      const dot = document.createElement('i');
+      tDots.appendChild(dot);
+    });
+    const dots = [...tDots.children];
+
+    let tourOn = false;
+    let cur = 0;
+    let raf = 0;
+
+    function targetAt(i) { return document.querySelector(TOUR[i].sel); }
+
+    function positionSpot(rect) {
+      const pad = 8;
+      spot.style.top = (rect.top - pad) + 'px';
+      spot.style.left = (rect.left - pad) + 'px';
+      spot.style.width = (rect.width + pad * 2) + 'px';
+      spot.style.height = (rect.height + pad * 2) + 'px';
+    }
+
+    function positionCard(rect) {
+      const cw = card.offsetWidth;
+      const ch = card.offsetHeight;
+      const m = 14;
+      let top;
+      if (rect.bottom + m + ch <= window.innerHeight) top = rect.bottom + m;
+      else if (rect.top - m - ch >= 0) top = rect.top - m - ch;
+      else top = Math.max(m, (window.innerHeight - ch) / 2);
+      let left = rect.left + rect.width / 2 - cw / 2;
+      left = Math.max(m, Math.min(left, window.innerWidth - cw - m));
+      card.style.top = top + 'px';
+      card.style.left = left + 'px';
+    }
+
+    function reposition() {
+      if (!tourOn) return;
+      const el = targetAt(cur);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      positionSpot(rect);
+      positionCard(rect);
+    }
+
+    function render() {
+      const s = TOUR[cur];
+      tStep.textContent = 'ขั้นที่ ' + (cur + 1) + '/' + TOUR.length;
+      tTitle.textContent = s.title;
+      tWho.textContent = s.who;
+      tWhat.textContent = s.what;
+      tNext.textContent = s.next;
+      dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+      tPrev.disabled = cur === 0;
+      tNextBtn.textContent = cur === TOUR.length - 1 ? 'จบทัวร์' : 'ถัดไป';
+    }
+
+    function goTo(i) {
+      cur = Math.max(0, Math.min(i, TOUR.length - 1));
+      render();
+      const el = targetAt(cur);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+        reposition();
+        cancelAnimationFrame(raf);
+        const start = performance.now();
+        (function loop(now) {
+          reposition();
+          if (now - start < 650) raf = requestAnimationFrame(loop);
+        })(performance.now());
+      }
+    }
+
+    function openTour() {
+      if (tourOn) return;
+      tourOn = true;
+      cur = 0;
+      spot.classList.add('on');
+      card.classList.add('on');
+      window.addEventListener('scroll', reposition, true);
+      window.addEventListener('resize', reposition);
+      goTo(0);
+    }
+
+    function closeTour() {
+      if (!tourOn) return;
+      tourOn = false;
+      cancelAnimationFrame(raf);
+      spot.classList.remove('on');
+      card.classList.remove('on');
+      window.removeEventListener('scroll', reposition, true);
+      window.removeEventListener('resize', reposition);
+    }
+
+    document.querySelector('#tour-start').addEventListener('click', openTour);
+    document.querySelector('#tour-close').addEventListener('click', closeTour);
+    tPrev.addEventListener('click', () => goTo(cur - 1));
+    tNextBtn.addEventListener('click', () => {
+      if (cur === TOUR.length - 1) closeTour();
+      else goTo(cur + 1);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!tourOn) return;
+      if (e.key === 'Escape') closeTour();
+      else if (e.key === 'ArrowRight') { if (cur < TOUR.length - 1) goTo(cur + 1); }
+      else if (e.key === 'ArrowLeft') { if (cur > 0) goTo(cur - 1); }
+    });
   </script>
 </body>
 </html>
